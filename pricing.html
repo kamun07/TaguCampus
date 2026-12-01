@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pricing — TaguCampus</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', sans-serif;
+      }
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #000;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-[#F3F4F6] text-gray-900 antialiased min-h-screen">
+<!-- 1. HEADER (Floating pill exactly matching Image 4) -->
+<header class="fixed top-0 left-0 right-0 z-50 pt-5 px-6 pointer-events-none">
+<div class="max-w-[1240px] mx-auto flex items-center justify-between pointer-events-auto bg-white/95 backdrop-blur-md rounded-full px-6 py-3 border border-gray-100/80 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+<!-- Left: Logo & Wordmark -->
+<a class="flex items-center gap-2.5" href="#">
+<svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+<polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+<line x1="12" x2="12" y1="22.08" y2="12"></line>
+</svg>
+<span class="font-display font-bold text-[19px] tracking-tight text-gray-900">TaguCampus</span>
+</a>
+<!-- Center: Nav links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[14px] font-medium text-gray-700 hover:text-black transition-colors" href="#">Platform</a>
+<a class="text-[14px] font-medium text-gray-700 hover:text-black transition-colors" href="#">Schools</a>
+<a class="text-[14px] font-medium text-gray-700 hover:text-black transition-colors" href="#">AI &amp; Apps</a>
+<a class="text-[14px] font-semibold text-black" href="#">Pricing</a>
+</nav>
+<!-- Right: Log in & Book a Demo (No avatar, exact match to Image 4) -->
+<div class="flex items-center gap-5">
+<a class="text-[14px] font-medium text-gray-700 hover:text-black transition-colors" href="#">Log in</a>
+<a class="bg-black text-white text-[14px] font-medium px-5 py-2.5 rounded-full hover:bg-gray-800 transition-all shadow-sm" href="#">
+          Book a Demo
+        </a>
+</div>
+</div>
+</header>
+<!-- 2. HERO & 4 PRICING CARDS (Matches Image 2 exactly) -->
+<main class="w-full pt-32 pb-24">
+<div class="max-w-[1240px] mx-auto px-6">
+<!-- Headline & Dual Pill Controls -->
+<div class="flex flex-col items-center text-center mb-12">
+<h1 class="font-display text-[44px] md:text-[54px] font-extrabold text-gray-900 tracking-tight mb-8">
+          Simple, scalable pricing.
+        </h1>
+<!-- Side-by-side controls matching Image 2 -->
+<div class="flex flex-wrap items-center justify-center gap-4">
+<!-- Left Pill: Billing Toggle -->
+<div class="bg-white rounded-full p-1.5 shadow-sm border border-gray-100 flex items-center gap-1">
+<button class="bg-black text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-full flex items-center transition-all" id="toggle-annual" onclick="setBillingMode('annual')">
+<span>Annual</span>
+<span class="bg-[#D9F99D] text-gray-900 text-[11px] font-bold px-2 py-0.5 rounded-full ml-1.5">Save 20%</span>
+</button>
+<button class="text-gray-600 hover:text-gray-900 text-xs md:text-sm font-medium px-4 py-2 rounded-full transition-all" id="toggle-monthly" onclick="setBillingMode('monthly')">
+              Monthly
+            </button>
+</div>
+<!-- Right Pill: Slider + Count -->
+<div class="bg-white rounded-full px-5 py-2.5 shadow-sm border border-gray-100 flex items-center gap-3">
+<input class="w-24 md:w-28 h-1 bg-gray-200 rounded-full appearance-none cursor-pointer accent-black" id="slider" max="2500" min="100" oninput="handleSlider(this.value)" step="50" type="range" value="500"/>
+<span class="font-mono-num text-xs md:text-sm font-semibold text-gray-800 whitespace-nowrap" id="student-count">
+              500 Students
+            </span>
+</div>
+</div>
+</div>
+<!-- 4-Column Grid: Exact match to Image 2 -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Starter -->
+<div class="bg-white rounded-[28px] p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<h3 class="font-display font-semibold text-xl text-gray-900">Starter</h3>
+<div class="flex items-baseline gap-1 mt-4 mb-7">
+<span class="text-4xl font-bold tracking-tight text-gray-900" id="price-starter">$1.50</span>
+<span class="text-sm text-gray-500 font-normal">/ student</span>
+</div>
+<!-- Features with clean blue checkmarks -->
+<ul class="space-y-3.5 text-sm text-gray-700">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Core SIS</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Attendance</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Timetable</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Parent Portal</span>
+</li>
+</ul>
+</div>
+<div class="mt-8 pt-4">
+<a class="block w-full py-3 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium text-sm text-center transition" href="#">
+              Start Free
+            </a>
+</div>
+</div>
+<!-- Card 2: Growth -->
+<div class="bg-white rounded-[28px] p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<h3 class="font-display font-semibold text-xl text-gray-900">Growth</h3>
+<div class="flex items-baseline gap-1 mt-4 mb-7">
+<span class="text-4xl font-bold tracking-tight text-gray-900" id="price-growth">$2.80</span>
+<span class="text-sm text-gray-500 font-normal">/ student</span>
+</div>
+<!-- Features -->
+<ul class="space-y-3.5 text-sm text-gray-700">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Integrated Accounting</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Invoicing</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Admissions CRM</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Gradebook</span>
+</li>
+</ul>
+</div>
+<div class="mt-8 pt-4">
+<a class="block w-full py-3 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium text-sm text-center transition" href="#">
+              Choose Growth
+            </a>
+</div>
+</div>
+<!-- Card 3: Complete (POPULAR) -->
+<div class="bg-white rounded-[28px] p-8 shadow-[0_12px_32px_rgba(37,99,235,0.08)] ring-1 ring-blue-500/20 relative flex flex-col justify-between hover:shadow-lg transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-display font-semibold text-xl text-gray-900">Complete</h3>
+<span class="bg-[#E0E7FF] text-[#4338CA] text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                POPULAR
+              </span>
+</div>
+<div class="flex items-baseline gap-1 mt-4 mb-7">
+<span class="text-4xl font-bold tracking-tight text-gray-900" id="price-complete">$4.20</span>
+<span class="text-sm text-gray-500 font-normal">/ student</span>
+</div>
+<!-- Features -->
+<ul class="space-y-3.5 text-sm text-gray-700">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>White-Label Mobile Apps</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>LMS</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Staff HR &amp; Payroll</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Priority Support</span>
+</li>
+</ul>
+</div>
+<div class="mt-8 pt-4">
+<a class="block w-full py-3 rounded-full bg-black hover:bg-gray-800 text-white font-medium text-sm text-center transition shadow-sm" href="#">
+              Choose Complete
+            </a>
+</div>
+</div>
+<!-- Card 4: Enterprise -->
+<div class="bg-white rounded-[28px] p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<h3 class="font-display font-semibold text-xl text-gray-900">Enterprise</h3>
+<div class="flex items-baseline gap-1 mt-4 mb-7">
+<span class="text-4xl font-bold tracking-tight text-gray-900">Custom</span>
+</div>
+<!-- Features -->
+<ul class="space-y-3.5 text-sm text-gray-700">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Multi-Campus</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Custom API</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>Dedicated SLA</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-[#2563EB]">check</span>
+<span>On-Site Training</span>
+</li>
+</ul>
+</div>
+<div class="mt-8 pt-4">
+<a class="block w-full py-3 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium text-sm text-center transition" href="#">
+              Contact Sales
+            </a>
+</div>
+</div>
+</div>
+<!-- 3. OPTIONAL ADD-ONS (Clean single-line copy) -->
+<section class="mt-24">
+<div class="text-center max-w-xl mx-auto mb-10">
+<h2 class="font-display text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">Modular Add-Ons</h2>
+<p class="text-sm text-gray-600 mt-2">Activate standalone modules on demand with simple per-seat billing.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white rounded-[24px] p-6 shadow-sm border border-gray-100/60 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<h4 class="font-display font-semibold text-lg text-gray-900">24/7 AI Concierge</h4>
+<span class="bg-blue-50 text-blue-700 font-mono-num text-xs font-semibold px-2.5 py-1 rounded-full">+$0.60/stu</span>
+</div>
+<p class="text-xs text-gray-600 mb-4">Autonomous multilingual parent inquiries &amp; instant policy lookup.</p>
+<div class="bg-gray-50 rounded-xl p-3 text-xs text-gray-700 space-y-1.5 border border-gray-100">
+<div class="text-gray-500 font-mono-num text-[11px]">Parent: "Is Bus #4 delayed?"</div>
+<div class="font-medium text-blue-600">AI: Route 12 is on schedule (Arrival: 3:45 PM).</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+<span>Status</span>
+<span class="font-medium text-blue-600">99.8% Resolution</span>
+</div>
+</div>
+<div class="bg-white rounded-[24px] p-6 shadow-sm border border-gray-100/60 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<h4 class="font-display font-semibold text-lg text-gray-900">Custom School App</h4>
+<span class="bg-gray-100 text-gray-800 font-mono-num text-xs font-semibold px-2.5 py-1 rounded-full">+$99/mo</span>
+</div>
+<p class="text-xs text-gray-600 mb-4">Your brand identity published to Apple App Store &amp; Google Play.</p>
+<div class="bg-gray-900 text-white rounded-xl p-3 text-xs space-y-1">
+<div class="text-gray-400 text-[11px] font-mono-num">White-Label Deployment</div>
+<div class="font-medium">Direct App Store &amp; Google Play presence</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+<span>Setup</span>
+<span class="font-medium text-gray-800">Included ($0)</span>
+</div>
+</div>
+<div class="bg-white rounded-[24px] p-6 shadow-sm border border-gray-100/60 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<h4 class="font-display font-semibold text-lg text-gray-900">GPS Bus &amp; Gate</h4>
+<span class="bg-blue-50 text-blue-700 font-mono-num text-xs font-semibold px-2.5 py-1 rounded-full">+$0.40/stu</span>
+</div>
+<p class="text-xs text-gray-600 mb-4">Live geofence tracking and contactless RFID turnstile check-ins.</p>
+<div class="bg-gray-50 rounded-xl p-3 text-xs text-gray-700 space-y-1.5 border border-gray-100">
+<div class="flex justify-between text-[11px] font-mono-num text-gray-500">
+<span>Bus #04 • Route North</span>
+<span class="text-blue-600">Arrived 08:12 AM</span>
+</div>
+<div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full w-4/5 rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+<span>Telemetry</span>
+<span class="font-medium text-gray-800">Live GPS</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. COMPARISON MATRIX (Clean Tabular Layout) -->
+<section class="mt-24">
+<div class="text-center max-w-xl mx-auto mb-10">
+<h2 class="font-display text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">Compare all plan capabilities</h2>
+<p class="text-sm text-gray-600 mt-2">Detailed feature breakdown across student tiers.</p>
+</div>
+<div class="bg-white rounded-[24px] p-6 lg:p-8 shadow-sm border border-gray-100 overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse min-w-[650px]">
+<thead>
+<tr class="border-b border-gray-200">
+<th class="py-3 px-4 font-semibold text-gray-900 w-2/5">Capabilities</th>
+<th class="py-3 px-3 font-semibold text-gray-900 text-center">Starter</th>
+<th class="py-3 px-3 font-semibold text-gray-900 text-center">Growth</th>
+<th class="py-3 px-3 font-semibold text-blue-600 text-center">Complete</th>
+<th class="py-3 px-3 font-semibold text-gray-900 text-center">Enterprise</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 text-gray-700">
+<tr class="bg-gray-50 font-medium text-xs text-gray-500 uppercase tracking-wider">
+<td class="py-2.5 px-4" colspan="5">Core SIS</td>
+</tr>
+<tr>
+<td class="py-3 px-4">Student Records &amp; Enrollment</td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+</tr>
+<tr>
+<td class="py-3 px-4">Attendance &amp; Timetables</td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+</tr>
+<tr>
+<td class="py-3 px-4">Parent &amp; Student Portal</td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+</tr>
+<tr class="bg-gray-50 font-medium text-xs text-gray-500 uppercase tracking-wider">
+<td class="py-2.5 px-4" colspan="5">Finance &amp; Operations</td>
+</tr>
+<tr>
+<td class="py-3 px-4">Integrated Tuition &amp; Invoicing</td>
+<td class="py-3 px-3 text-center text-gray-400">—</td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+</tr>
+<tr>
+<td class="py-3 px-4">Admissions CRM</td>
+<td class="py-3 px-3 text-center text-gray-400">—</td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+</tr>
+<tr class="bg-gray-50 font-medium text-xs text-gray-500 uppercase tracking-wider">
+<td class="py-2.5 px-4" colspan="5">Apps &amp; Enterprise</td>
+</tr>
+<tr>
+<td class="py-3 px-4">White-Label Mobile Apps</td>
+<td class="py-3 px-3 text-center text-xs text-gray-500">+$99/mo</td>
+<td class="py-3 px-3 text-center text-xs text-gray-500">+$99/mo</td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+<td class="py-3 px-3 text-center"><span class="material-symbols-outlined text-[18px] text-blue-600">check</span></td>
+</tr>
+<tr>
+<td class="py-3 px-4">Support SLA</td>
+<td class="py-3 px-3 text-center text-xs text-gray-500">Standard</td>
+<td class="py-3 px-3 text-center text-xs text-gray-500">Priority</td>
+<td class="py-3 px-3 text-center text-xs font-semibold text-blue-600">Dedicated</td>
+<td class="py-3 px-3 text-center text-xs font-semibold text-gray-900">Custom SLA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- 5. SIMPLIFIED ADVISORY & FAQ SECTION -->
+<section class="mt-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Simplified Advisory Card: Single contact email hello@tagucampus.com -->
+<div class="lg:col-span-5 bg-white rounded-[28px] p-8 shadow-sm border border-gray-100 flex flex-col justify-between">
+<div>
+<span class="inline-block bg-blue-50 text-blue-700 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                Dedicated Advisory
+              </span>
+<h3 class="font-display font-bold text-2xl text-gray-900 mb-3">
+                Need a custom school quote?
+              </h3>
+<p class="text-sm text-gray-600 mb-8 leading-relaxed">
+                Talk directly with our institutional solutions architect to model your tuition schedule, multi-branch discounts, or nationwide migrations.
+              </p>
+<!-- Single direct email only -->
+<div class="flex items-center gap-3 mb-8 p-4 rounded-2xl bg-gray-50 border border-gray-100">
+<div class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-xs text-gray-900">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<div>
+<span class="text-[11px] text-gray-500 font-mono-num uppercase block">Direct Contact</span>
+<a class="text-sm font-semibold text-gray-900 hover:text-blue-600 transition-colors" href="mailto:hello@tagucampus.com">
+                    hello@tagucampus.com
+                  </a>
+</div>
+</div>
+</div>
+<a class="block w-full py-3.5 text-center text-white bg-black hover:bg-gray-800 rounded-full font-medium text-sm transition-all shadow-sm" href="#">
+              Book a 20-Min Pricing Call →
+            </a>
+</div>
+<!-- FAQ: Concise & Punchy -->
+<div class="lg:col-span-7 space-y-3">
+<div class="bg-white rounded-[20px] p-5 shadow-sm border border-gray-100 cursor-pointer" onclick="toggleFaq('faq-1', 'icon-1')">
+<div class="flex items-center justify-between gap-4">
+<h4 class="font-semibold text-sm text-gray-900">How does per-student pricing work mid-year?</h4>
+<span class="material-symbols-outlined text-[20px] text-gray-500 transition-transform" id="icon-1">expand_more</span>
+</div>
+<p class="hidden mt-3 text-xs text-gray-600 leading-relaxed" id="faq-1">
+                Billing adjusts automatically to active enrolled students. Archived dossiers and alumni remain indefinitely free.
+              </p>
+</div>
+<div class="bg-white rounded-[20px] p-5 shadow-sm border border-gray-100 cursor-pointer" onclick="toggleFaq('faq-2', 'icon-2')">
+<div class="flex items-center justify-between gap-4">
+<h4 class="font-semibold text-sm text-gray-900">How long does SIS data migration take?</h4>
+<span class="material-symbols-outlined text-[20px] text-gray-500 transition-transform" id="icon-2">expand_more</span>
+</div>
+<p class="hidden mt-3 text-xs text-gray-600 leading-relaxed" id="faq-2">
+                Most schools transition in under 14 days with zero operational downtime and assisted CSV/SQL imports.
+              </p>
+</div>
+<div class="bg-white rounded-[20px] p-5 shadow-sm border border-gray-100 cursor-pointer" onclick="toggleFaq('faq-3', 'icon-3')">
+<div class="flex items-center justify-between gap-4">
+<h4 class="font-semibold text-sm text-gray-900">Are there setup fees for White-Label apps?</h4>
+<span class="material-symbols-outlined text-[20px] text-gray-500 transition-transform" id="icon-3">expand_more</span>
+</div>
+<p class="hidden mt-3 text-xs text-gray-600 leading-relaxed" id="faq-3">
+                No setup fees on Complete and Enterprise plans. Store publishing and OS certificate upkeep are included.
+              </p>
+</div>
+<div class="bg-white rounded-[20px] p-5 shadow-sm border border-gray-100 cursor-pointer" onclick="toggleFaq('faq-4', 'icon-4')">
+<div class="flex items-center justify-between gap-4">
+<h4 class="font-semibold text-sm text-gray-900">Can we add or remove modules anytime?</h4>
+<span class="material-symbols-outlined text-[20px] text-gray-500 transition-transform" id="icon-4">expand_more</span>
+</div>
+<p class="hidden mt-3 text-xs text-gray-600 leading-relaxed" id="faq-4">
+                Yes, add-ons can be toggled on or off directly inside your campus admin console with no annual lock-in.
+              </p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- 6. FOOTER (Exact Match to Homepage Footer in Image 3) -->
+<footer class="w-full bg-[#F3F4F6] border-t border-gray-200/80 py-16">
+<div class="max-w-[1240px] mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+<!-- Col 1: Brand & Status -->
+<div>
+<a class="flex items-center gap-2 mb-3" href="#">
+<svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+<polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+<line x1="12" x2="12" y1="22.08" y2="12"></line>
+</svg>
+<span class="font-display font-bold text-lg tracking-tight text-gray-900">TaguCampus</span>
+</a>
+<p class="text-xs text-gray-600 mb-6 leading-relaxed max-w-xs">
+            Modern School Information System &amp; ERP for high-trust institutions.
+          </p>
+<div class="flex items-center gap-2 text-xs text-gray-600">
+<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+<span>All Systems Operational</span>
+</div>
+</div>
+<!-- Col 2: Product -->
+<div>
+<h5 class="text-xs font-bold uppercase tracking-wider text-gray-900 mb-4">Product</h5>
+<ul class="space-y-2.5 text-xs text-gray-600">
+<li><a class="hover:text-black transition-colors" href="#">Platform Overview</a></li>
+<li><a class="hover:text-black transition-colors" href="#">Curriculums &amp; Schools</a></li>
+<li><a class="hover:text-black transition-colors" href="#">AI Parent Agent</a></li>
+<li><a class="hover:text-black transition-colors" href="#">White-Label Apps</a></li>
+</ul>
+</div>
+<!-- Col 3: Resources -->
+<div>
+<h5 class="text-xs font-bold uppercase tracking-wider text-gray-900 mb-4">Resources</h5>
+<ul class="space-y-2.5 text-xs text-gray-600">
+<li><a class="hover:text-black transition-colors" href="#">Pricing &amp; Plans</a></li>
+<li><a class="hover:text-black transition-colors" href="#">SOC 2 &amp; Compliance</a></li>
+<li><a class="hover:text-black transition-colors" href="#">Book a Demo</a></li>
+</ul>
+</div>
+<!-- Col 4: Direct Contact -->
+<div>
+<h5 class="text-xs font-bold uppercase tracking-wider text-gray-900 mb-4">Direct Contact</h5>
+<ul class="space-y-2.5 text-xs text-gray-600">
+<li><a class="hover:text-black transition-colors" href="mailto:hello@tagucampus.com">hello@tagucampus.com</a></li>
+<li><a class="hover:text-black transition-colors" href="#">WhatsApp &amp; Regional Support</a></li>
+<li><a class="hover:text-black transition-colors" href="#">Book a Technical Call</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+<!-- Script for interactive toggle, slider & FAQ -->
+<script>
+    let billing = 'annual';
+
+    function setBillingMode(mode) {
+      billing = mode;
+      const btnAnnual = document.getElementById('toggle-annual');
+      const btnMonthly = document.getElementById('toggle-monthly');
+      const pStarter = document.getElementById('price-starter');
+      const pGrowth = document.getElementById('price-growth');
+      const pComplete = document.getElementById('price-complete');
+
+      if (mode === 'annual') {
+        btnAnnual.className = 'bg-black text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-full flex items-center transition-all';
+        btnMonthly.className = 'text-gray-600 hover:text-gray-900 text-xs md:text-sm font-medium px-4 py-2 rounded-full transition-all';
+        pStarter.textContent = '$1.50';
+        pGrowth.textContent = '$2.80';
+        pComplete.textContent = '$4.20';
+      } else {
+        btnMonthly.className = 'bg-black text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-full flex items-center transition-all';
+        btnAnnual.className = 'text-gray-600 hover:text-gray-900 text-xs md:text-sm font-medium px-4 py-2 rounded-full transition-all';
+        pStarter.textContent = '$1.80';
+        pGrowth.textContent = '$3.40';
+        pComplete.textContent = '$5.00';
+      }
+    }
+
+    function handleSlider(val) {
+      document.getElementById('student-count').textContent = Number(val).toLocaleString() + ' Students';
+    }
+
+    function toggleFaq(contentId, iconId) {
+      const el = document.getElementById(contentId);
+      const icon = document.getElementById(iconId);
+      if (el.classList.contains('hidden')) {
+        el.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+      } else {
+        el.classList.add('hidden');
+        icon.style.transform = 'rotate(0deg)';
+      }
+    }
+  </script>
+</body></html>
