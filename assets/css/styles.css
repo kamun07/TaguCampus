@@ -1,0 +1,56 @@
+/* ==========================================================================
+   TaguCampus shared styles: loaded on every page after the Tailwind build
+   (assets/css/site.css). Change the site's typeface or core colours here.
+   ========================================================================== */
+
+:root {
+  /* Typography: change the font for the whole site on the next line.
+     A new web font also needs its @font-face files in assets/fonts/fonts.css. */
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Core theme tokens (also available as Tailwind classes bg-page, bg-card, text-ink) */
+  --bg-page: #F7F7F5;
+  --bg-card: #FFFFFF;
+  --text-primary: #14151A;
+  --radius-card: 28px;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+@layer base {
+  html, body { margin: 0; padding: 0; }
+  body { overscroll-behavior: none; }
+  main > :first-child { margin-top: 0 !important; }
+  main > :last-child { margin-bottom: 0 !important; }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pricing page helpers */
+.font-display {
+  font-family: var(--font-sans);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+}
+
+input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #000;
+  cursor: pointer;
+}
