@@ -70,7 +70,7 @@ These blocks are duplicated in every HTML file. When you change one, apply the s
 
 - **Paths:** always relative, never a leading slash: `assets/css/styles.css`, `pricing.html`, `schools.html#compliance`.
 - **CTAs:** every "Book a Demo" and plan button (Get Started, Start Free, Choose Growth, Choose Complete, Contact Sales) links to
-  `mailto:hello@tagucampus.com?subject=TaguCampus%20Demo%20Request`. Plain contact links use `mailto:hello@tagucampus.com`.
+  `mailto:hello@tagucampus.com?subject=TaguCampus%20Demo%20Request`. The Pricing "Email us for a custom quote" button uses `subject=TaguCampus%20Custom%20Quote%20Request`. Plain contact links use `mailto:hello@tagucampus.com`.
 - **Email is the only contact method:** demos are arranged by replying to that email. **Never** add call/meeting buttons, phone numbers, WhatsApp, booking calendars, chat widgets, or contact/demo forms or pages, and avoid wording that promises a call ("talk to", "book a call", "20-min call").
 - **Security (CSP):** the Content-Security-Policy meta tag only allows the site's own scripts, styles, fonts and images. Never hotlink images from other sites (temporary links expire and break): add them to `assets/images/`. Adding any external resource (script, font, image host, embed, analytics) needs a CSP update. Analytics or cookies also need a consent banner and a privacy-policy update.
 - **SEO:** each page needs a unique `<title>` (50–60 characters) and `<meta name="description">` (140–158 characters), plus matching canonical, `og:url`, `og:title` and `og:description`. Canonical and Open Graph URLs are absolute (`https://tagucampus.com/...`). The homepage carries Organization/WebSite JSON-LD.
