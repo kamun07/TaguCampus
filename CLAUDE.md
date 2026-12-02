@@ -27,6 +27,8 @@ assets/css/site.css    Compiled Tailwind CSS. Generated: never edit by hand.
 assets/fonts/          Self-hosted fonts (woff2) + fonts.css (@font-face rules)
 assets/js/site.js      Shared behaviour: mobile menu + "Log in" coming-soon modal
 assets/logos/          School logos for the homepage trust bar (SVG)
+assets/images/         Homepage photos: hero-campus.jpg (1600×1100), apps-background.jpg (1600×900),
+                       languages-banner.jpg (1400×400). Replace with same name + size.
 tools/                 Tailwind config + input file used to build site.css
 ```
 
@@ -69,7 +71,7 @@ These blocks are duplicated in every HTML file. When you change one, apply the s
 - **Paths:** always relative, never a leading slash: `assets/css/styles.css`, `pricing.html`, `schools.html#compliance`.
 - **CTAs:** every "Book a Demo", "Book a Demo & Technical Call" and plan button (Start Free, Choose Growth, Choose Complete, Contact Sales) links to
   `mailto:hello@tagucampus.com?subject=Demo%20%26%20Technical%20Call`. Plain contact links use `mailto:hello@tagucampus.com`. **Never** create contact or demo forms or pages. `hello@tagucampus.com` is the only contact point (no phone or WhatsApp).
-- **Security (CSP):** the Content-Security-Policy meta tag only allows the site's own scripts, styles and fonts, plus images from `lh3.googleusercontent.com` (3 homepage photos still hosted there). Adding any external resource (script, font, image host, embed, analytics) needs a CSP update. Analytics or cookies also need a consent banner and a privacy-policy update.
+- **Security (CSP):** the Content-Security-Policy meta tag only allows the site's own scripts, styles, fonts and images. Never hotlink images from other sites (temporary links expire and break): add them to `assets/images/`. Adding any external resource (script, font, image host, embed, analytics) needs a CSP update. Analytics or cookies also need a consent banner and a privacy-policy update.
 - **SEO:** each page needs a unique `<title>` (50–60 characters) and `<meta name="description">` (140–158 characters), plus matching canonical, `og:url`, `og:title` and `og:description`. Canonical and Open Graph URLs are absolute (`https://tagucampus.com/...`). The homepage carries Organization/WebSite JSON-LD.
 - **New page checklist:** copy `privacy.html` as a starting point, update its head tags, add it to `sitemap.xml`, and link it from the nav or footer on all pages.
 - **School logos:** SVG in `assets/logos/`, colour `#14151A`; single-line logos render with `h-7`, two-line (stacked) logos with `h-14`.
