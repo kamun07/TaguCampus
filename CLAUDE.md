@@ -62,15 +62,16 @@ These blocks are duplicated in every HTML file. When you change one, apply the s
 1. **`<head>`** in this order: `<meta charset>` → Content-Security-Policy meta → referrer meta → viewport → `assets/fonts/fonts.css` → `assets/css/site.css` → `assets/css/styles.css` → title, description, canonical, icons, Open Graph / Twitter tags. Each page has its own title, description and URLs.
 2. **Header**: desktop nav (Platform, Schools, AI & Apps, Pricing) + mobile menu (`#mobile-menu`, toggled by `[data-menu-toggle]`). The current page's nav link gets `aria-current="page"` and the highlighted pill classes.
 3. **"Login Portal Launching Soon" modal** (`#login-modal`, opened by any `[data-login-open]` button).
-4. **4-column footer** (brand, Product, Resources, Direct Contact) with the bottom bar:
+4. **4-column footer** (brand, Product, Resources, Direct Contact) (Direct Contact column: hello@tagucampus.com + Book a Demo) with the bottom bar:
    `© 2026 TaguCampus. All rights reserved. TaguCampus is a product of Baho Education Group LLC.` on the left and a **Privacy Policy** link to `privacy.html` on the right.
 5. `<script src="assets/js/site.js" defer></script>` just before `</body>`.
 
 ## Rules
 
 - **Paths:** always relative, never a leading slash: `assets/css/styles.css`, `pricing.html`, `schools.html#compliance`.
-- **CTAs:** every "Book a Demo", "Book a Demo & Technical Call" and plan button (Start Free, Choose Growth, Choose Complete, Contact Sales) links to
-  `mailto:hello@tagucampus.com?subject=Demo%20%26%20Technical%20Call`. Plain contact links use `mailto:hello@tagucampus.com`. **Never** create contact or demo forms or pages. `hello@tagucampus.com` is the only contact point (no phone or WhatsApp).
+- **CTAs:** every "Book a Demo" and plan button (Get Started, Start Free, Choose Growth, Choose Complete, Contact Sales) links to
+  `mailto:hello@tagucampus.com?subject=TaguCampus%20Demo%20Request`. Plain contact links use `mailto:hello@tagucampus.com`.
+- **Email is the only contact method:** demos are arranged by replying to that email. **Never** add call/meeting buttons, phone numbers, WhatsApp, booking calendars, chat widgets, or contact/demo forms or pages, and avoid wording that promises a call ("talk to", "book a call", "20-min call").
 - **Security (CSP):** the Content-Security-Policy meta tag only allows the site's own scripts, styles, fonts and images. Never hotlink images from other sites (temporary links expire and break): add them to `assets/images/`. Adding any external resource (script, font, image host, embed, analytics) needs a CSP update. Analytics or cookies also need a consent banner and a privacy-policy update.
 - **SEO:** each page needs a unique `<title>` (50–60 characters) and `<meta name="description">` (140–158 characters), plus matching canonical, `og:url`, `og:title` and `og:description`. Canonical and Open Graph URLs are absolute (`https://tagucampus.com/...`). The homepage carries Organization/WebSite JSON-LD.
 - **New page checklist:** copy `privacy.html` as a starting point, update its head tags, add it to `sitemap.xml`, and link it from the nav or footer on all pages.
